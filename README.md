@@ -16,7 +16,7 @@ Bounce the ball off the paddle, destroy all bricks, and survive as long as you c
 
 ## Screenshots
 
-> _Add screenshots here after first build_
+> *Add screenshots here after first build*
 
 ---
 
@@ -38,6 +38,8 @@ project/
 
 ---
 
+
+
 ## Architecture
 
 The project follows a simple **object-oriented decomposition** — each class owns exactly one concern (Single Responsibility Principle).
@@ -51,6 +53,8 @@ main()
               └── Brick[]   individual brick lifetime
 ```
 
+
+
 ### Game Loop
 
 ```
@@ -62,23 +66,31 @@ while (window.isOpen())
 }
 ```
 
+
+
 ### State Machine
 
-| State | Description |
-|---|---|
-| `Playing` | Normal gameplay |
+
+| State      | Description                               |
+| ---------- | ----------------------------------------- |
+| `Playing`  | Normal gameplay                           |
 | `GameOver` | All lives lost — shows score, waits for R |
+
+
+
 
 ### Collision Detection
 
 All collisions use **AABB** (Axis-Aligned Bounding Box) via `sf::FloatRect::findIntersection()`.
 
 **Ball vs Paddle** — deflection angle depends on hit position:
+
 - Center hit → ball goes straight up
 - Edge hit → ball deflects sharply sideways
 - Speed magnitude is always preserved (Pythagorean decomposition)
 
 **Ball vs Brick** — hit side determined by minimum overlap:
+
 - Smaller horizontal overlap → side hit → `reflectX()`
 - Smaller vertical overlap → top/bottom hit → `reflectY()`
 
@@ -86,16 +98,24 @@ All collisions use **AABB** (Axis-Aligned Bounding Box) via `sf::FloatRect::find
 
 ---
 
+
+
 ## Building
+
+
 
 ### Requirements
 
-| Dependency | Version |
-|---|---|
+
+| Dependency    | Version             |
+| ------------- | ------------------- |
 | Visual Studio | 2022 (v145 toolset) |
-| SFML | 3.1.0 |
-| C++ Standard | C++17 |
-| Platform | Windows x64 |
+| SFML          | 3.1.0               |
+| C++ Standard  | C++17               |
+| Platform      | Windows x64         |
+
+
+
 
 ### SFML Setup
 
@@ -107,6 +127,8 @@ All collisions use **AABB** (Axis-Aligned Bounding Box) via `sf::FloatRect::find
 <AdditionalIncludeDirectories>C:\SFML\SFML-3.1.0\include</AdditionalIncludeDirectories>
 <AdditionalLibraryDirectories>C:\SFML\SFML-3.1.0\lib</AdditionalLibraryDirectories>
 ```
+
+
 
 ### Build Steps
 
@@ -121,45 +143,67 @@ All collisions use **AABB** (Axis-Aligned Bounding Box) via `sf::FloatRect::find
 
 ---
 
+
+
 ## Controls
 
-| Key | Action |
-|---|---|
-| `A` | Move paddle left |
-| `D` | Move paddle right |
+
+| Key | Action                          |
+| --- | ------------------------------- |
+| `A` | Move paddle left                |
+| `D` | Move paddle right               |
 | `R` | Restart (Game Over screen only) |
+
 
 ---
 
+
+
 ## Key C++ & SFML Concepts Used
 
+
+
 ### Delta Time
+
 All movement is frame-rate independent:
+
 ```cpp
 float dt = m_clock.restart().asSeconds();
 position += velocity * dt;
 ```
 
+
+
 ### SFML 3 Event System
+
 Uses the new type-safe variant-based event API:
+
 ```cpp
 if (const auto* key = event->getIf<sf::Event::KeyPressed>())
     if (key->code == sf::Keyboard::Key::R) { ... }
 ```
 
+
+
 ### `std::optional<sf::Text>`
+
 `sf::Text` requires a loaded `sf::Font` at construction time.  
 `std::optional` defers construction until the font is ready, avoiding dangling references.
 
 ### Velocity Vector Reflection
+
 ```
 reflectX()  →  velocity.x *= -1   (side walls, side brick hit)
 reflectY()  →  velocity.y *= -1   (top wall, top/bottom brick hit)
 deflect()   →  angle based on paddle hit position (preserves speed magnitude)
 ```
 
+
+
 ### Anonymous Namespace
+
 Internal level constants are scoped to `level.cpp` only:
+
 ```cpp
 namespace
 {
@@ -171,15 +215,21 @@ namespace
 
 ---
 
+
+
 ## Scoring
 
-| Event | Points |
-|---|---|
-| Brick destroyed | +10 |
+
+| Event           | Points |
+| --------------- | ------ |
+| Brick destroyed | +10    |
+
 
 Score is displayed in the top-right corner and persists across level resets within the same game session.
 
 ---
+
+
 
 ## Potential Extensions
 
@@ -192,6 +242,8 @@ Score is displayed in the top-right corner and persists across level resets with
 - **Framerate cap** — `m_window.setFramerateLimit(60)` to reduce CPU usage
 
 ---
+
+
 
 ## License
 

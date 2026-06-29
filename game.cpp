@@ -95,7 +95,7 @@ void Game::update(float deltaTime)
 
 void Game::handleCollisions()
 {
-    // --- Мяч и доска ---
+    // Ball and board
     if (m_ball.getBounds().findIntersection(m_board.getBounds()))
     {
         sf::FloatRect ballBounds  = m_ball.getBounds();
@@ -110,7 +110,7 @@ void Game::handleCollisions()
             boardBounds.position.y - ballBounds.size.y);
     }
 
-    // --- Мяч и кирпичи ---
+    // Ball and bricks
     for (auto& brick : m_level.getBricks())
     {
         if (brick.isDestroyed()) continue;
@@ -139,7 +139,7 @@ void Game::handleCollisions()
 
 void Game::render()
 {
-    m_window.clear(sf::Color(15, 15, 35));
+    m_window.clear(sf::Color(0, 0, 0));
 
     if (m_state == GameState::Playing)
     {

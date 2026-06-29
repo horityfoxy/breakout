@@ -8,13 +8,13 @@ namespace
     constexpr float BRICK_HEIGHT = 25.f;
     constexpr float START_Y      = 80.f;
 
-    // Цвет строки (снизу вверх — труднее добраться = ярче)
+    // Color of row 
     const sf::Color ROW_COLORS[ROWS] = {
-        sf::Color(100, 200, 255),  // голубой
-        sf::Color( 80, 220, 100),  // зелёный
-        sf::Color(255, 220,  50),  // жёлтый
-        sf::Color(255, 140,  30),  // оранжевый
-        sf::Color(255,  70,  70),  // красный
+        sf::Color(255, 255, 255), 
+        sf::Color(255, 255, 255), 
+        sf::Color(255, 255, 255), 
+        sf::Color(255, 255, 255), 
+        sf::Color(255, 255, 255),
     };
 }
 
