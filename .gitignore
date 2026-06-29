@@ -1,0 +1,49 @@
+# ── Visual Studio ────────────────────────────────────────────────────────────
+
+# Local user settings (machine-specific paths, debugger config)
+*.user
+*.suo
+*.userosscache
+*.sln.docview
+
+# VS cache / IntelliSense databases
+.vs/
+ipch/
+*.VC.db
+*.VC.opendb
+*.ncb
+*.sdf
+*.opensdf
+
+# ── Build output ──────────────────────────────────────────────────────────────
+
+x64/
+x86/
+Debug/
+Release/
+
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.idb
+*.tlog
+*.log
+*.recipe
+*.lastbuildstate
+
+# ── Runtime libraries (SFML DLLs) ────────────────────────────────────────────
+# SFML DLLs come from the local installation — do not commit them.
+# Each developer installs SFML separately and configures vcxproj paths.
+*.dll
+
+# ── OS artifacts ─────────────────────────────────────────────────────────────
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS (if ever cross-compiled)
+.DS_Store
