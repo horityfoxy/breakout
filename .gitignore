@@ -1,6 +1,6 @@
 # ── Visual Studio ────────────────────────────────────────────────────────────
 
-# Local user settings (machine-specific paths, debugger config)
+# Local user settings
 *.user
 *.suo
 *.userosscache
@@ -35,8 +35,6 @@ Release/
 *.lastbuildstate
 
 # ── Runtime libraries (SFML DLLs) ────────────────────────────────────────────
-# SFML DLLs come from the local installation — do not commit them.
-# Each developer installs SFML separately and configures vcxproj paths.
 *.dll
 
 # ── OS artifacts ─────────────────────────────────────────────────────────────
@@ -45,5 +43,5 @@ Release/
 Thumbs.db
 Desktop.ini
 
-# macOS (if ever cross-compiled)
+# macOS
 .DS_Store

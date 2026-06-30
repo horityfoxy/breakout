@@ -10,7 +10,7 @@ void Ball::update(float deltaTime, const sf::Vector2u& windowSize) {
     sf::Vector2f pos = m_shape.getPosition();
     pos += m_velocity * deltaTime;
 
-    // Отражение от левой и правой стены
+    // Reflection from the left wall
     if (pos.x < 0.f) {
         pos.x = 0.f;
         m_velocity.x *= -1.f;
@@ -20,7 +20,7 @@ void Ball::update(float deltaTime, const sf::Vector2u& windowSize) {
         m_velocity.x *= -1.f;
     }
 
-    // Отражение от верхней стены
+    // Reflection from the top wall
     if (pos.y < 0.f) {
         pos.y = 0.f;
         m_velocity.y *= -1.f;
@@ -42,13 +42,13 @@ void Ball::reflectX() { m_velocity.x *= -1.f; }
 void Ball::reflectY() { m_velocity.y *= -1.f; }
 
 void Ball::deflect(float normalizedOffset) {
-    // Сохраняем текущую скорость (модуль вектора)
+    // Save the current speed (vector magnitude)
     float speed = std::sqrt(m_velocity.x * m_velocity.x + m_velocity.y * m_velocity.y);
 
-    // Горизонтальная составляющая зависит от места удара (-1..+1)
+    // The horizontal component depends on the hit location (-1..+1)
     m_velocity.x = std::clamp(normalizedOffset, -1.f, 1.f) * speed * 0.8f;
 
-    // Вертикальная: всегда вверх, восстанавливаем оставшуюся скорость
+    // Vertical: always up, restore the remaining speed
     float remainingSpeed = std::sqrt(std::max(0.f, speed * speed - m_velocity.x * m_velocity.x));
     m_velocity.y = -remainingSpeed;
 }
